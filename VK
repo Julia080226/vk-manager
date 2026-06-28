@@ -1,18 +1,62 @@
 {
   "name": "vk-manager",
   "version": "1.0.0",
-  "description": "Bot Discord para gerenciamento da VK",
+  "description": "Bot Discord VK Manager",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
     "deploy": "node deploy-commands.js"
   },
+  "keywords": [
+    "discord",
+    "vk",
+    "manager"
+  ],
+  "author": "VK Studio",
+  "license": "MIT",
   "engines": {
     "node": ">=22.0.0"
   },
   "dependencies": {
-    "better-sqlite3": "^11.8.1",
+    "better-sqlite3": "^11.10.0",
     "discord.js": "^14.21.0",
-    "dotenv": "^16.4.7"
+    "dotenv": "^16.6.1"
   }
 }
+node_modules
+.env
+database.db
+
+TOKEN=
+
+CLIENT_ID=
+
+GUILD_ID=
+services:
+  - type: worker
+    name: vk-manager
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+# VK Manager
+
+Bot para gerenciamento do Discord.
+
+## Instalar
+
+```bash
+npm install
+```
+
+## Registrar comandos
+
+```bash
+npm run deploy
+```
+
+## Iniciar
+
+```bash
+npm start
+```
